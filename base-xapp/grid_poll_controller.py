@@ -166,7 +166,7 @@ def main():
                gnb_application_confirmed=False)
     def on_poll(tick):
         begun=time.perf_counter()
-        if evidence.instance is None and time.monotonic()-connected_mono>15:
+        if evidence.instance is None and time.monotonic()-connected_mono>config.get('source_startup_timeout_s',15):
             raise ValueError('no validated source report within startup deadline; target unavailable')
         if io.command is not None:
             step=dict(status='send_pending')
